@@ -1,0 +1,40 @@
+title: Kids Chores
+views:
+  - title: Points
+    path: kids-points
+    cards:
+      - type: entities
+        title: Kids points
+        entities:
+          - sensor.janne_chore_points
+          - sensor.mats_chore_points
+
+      - type: button
+        name: Janne - Bed opmaken gedaan
+        icon: mdi:check-circle
+        tap_action:
+          action: call-service
+          service: kids_chores.complete_task
+          data:
+            kid_id: kid_1
+            task_id: bed_opmaken
+
+      - type: button
+        name: Mats - Bed opmaken gedaan
+        icon: mdi:check-circle
+        tap_action:
+          action: call-service
+          service: kids_chores.complete_task
+          data:
+            kid_id: kid_2
+            task_id: bed_opmaken
+
+      - type: button
+        name: Janne verzilvert ijsje
+        icon: mdi:gift
+        tap_action:
+          action: call-service
+          service: kids_chores.redeem_reward
+          data:
+            kid_id: kid_1
+            reward_id: ijsje

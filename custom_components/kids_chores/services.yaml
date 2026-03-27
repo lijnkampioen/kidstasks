@@ -1,0 +1,58 @@
+complete_task:
+  name: Complete task
+  description: Mark a scheduled task as done and add points.
+  fields:
+    kid_id:
+      required: true
+      selector:
+        text:
+    task_id:
+      required: true
+      selector:
+        text:
+    date:
+      required: false
+      description: Optional date in YYYY-MM-DD format.
+      selector:
+        text:
+
+mark_task_not_done:
+  name: Mark task not done
+  description: Mark a scheduled task as missed and deduct points.
+  fields:
+    kid_id:
+      required: true
+      selector:
+        text:
+    task_id:
+      required: true
+      selector:
+        text:
+    date:
+      required: false
+      description: Optional date in YYYY-MM-DD format.
+      selector:
+        text:
+
+redeem_reward:
+  name: Redeem reward
+  description: Spend points on a reward.
+  fields:
+    kid_id:
+      required: true
+      selector:
+        text:
+    reward_id:
+      required: true
+      selector:
+        text:
+
+reset_day:
+  name: Reset day schedule
+  description: Rebuild scheduled task slots for the given day.
+  fields:
+    date:
+      required: false
+      description: Optional date in YYYY-MM-DD format.
+      selector:
+        text:
